@@ -1,0 +1,81 @@
+# Amazon S3
+
+### Create a new bucket
+
+US East (N. Virginia) region by default
+
+### Create a new user with programmatic access
+
+User the attach existing policies directly option and select `AmazonS3FullAccess`.
+
+# CloudFront
+
+### Create new distribution for Heroku
+
+Use default settings except for the following custom Whitelist Headers in the Default Cache Behavior Settings:
+
+```
+Access-Control-Allow-Headers
+Access-Control-Allow-Methods
+Access-Control-Allow-Origin
+Access-Control-Max-Age
+Origin
+```
+
+### Create an origin for the S3 bucket
+
+Use default settings
+
+### Create a behavior for the S3 bucket
+
+Path Pattern: `production/*`
+
+Whitelist Headers:
+
+```
+Access-Control-Request-Headers
+Access-Control-Request-Method
+Origin
+```
+
+# Rails assets
+
+```ruby
+# production.rb
+
+config.public_file_server.enabled = ENV['RAILS_SERVE_STATIC_FILES'].present?
+config.public_file_server.headers = {
+  'Cache-Control' => 'public, max-age=31536000',
+  'Access-Control-Allow-Origin' => ENV['HOST_ORIGIN'],
+  'Access-Control-Request-Method' => %w{GET OPTIONS}.join(',')
+}
+
+config.action_controller.asset_host = ENV['ASSET_HOST']
+
+config.paperclip_defaults = {
+  storage: :s3,
+  preserve_files: true,
+  s3_region: ENV['AWS_REGION'],
+  s3_credentials: {
+    bucket: ENV['S3_BUCKET_NAME'],
+    access_key_id: ENV['AWS_ACCESS_KEY_ID'],
+    secret_access_key: ENV['AWS_SECRET_KEY_ID']
+  },
+  url: ':s3_alias_url',
+  path: '/production/:class/:attachment/:id_partition/:style/:filename',
+  s3_headers: { 'Expires' => 1.year.from_now.httpdate },
+  s3_protocol: :https,
+  s3_host_alias: ENV['ASSET_HOST'].sub(/^https?:\/\//, '')
+}
+```
+
+Add the following ENV variables:
+
+```yaml
+HOST_ORIGIN: https://myapp.herokuapp.com
+ASSET_HOST: https://asdfasdf.cloudfront.net
+S3_BUCKET_NAME: myapp
+AWS_REGION: us-east-1
+AWS_ACCESS_KEY_ID: asdfasdf
+AWS_SECRET_KEY_ID: asdfasdf
+```
