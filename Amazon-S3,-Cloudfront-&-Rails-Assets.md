@@ -4,6 +4,20 @@
 
 US East (N. Virginia) region by default
 
+### Set CORS policy
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<CORSConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
+<CORSRule>
+    <AllowedOrigin>*</AllowedOrigin>
+    <AllowedMethod>GET</AllowedMethod>
+    <MaxAgeSeconds>3000</MaxAgeSeconds>
+    <AllowedHeader>*</AllowedHeader>
+</CORSRule>
+</CORSConfiguration>
+```
+
 ### Create a new user with programmatic access
 
 User the attach existing policies directly option and select `AmazonS3FullAccess`.
