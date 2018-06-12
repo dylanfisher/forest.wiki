@@ -94,13 +94,15 @@ config.paperclip_defaults = {
 }
 ```
 
-Add the following ENV variables:
+Add the following to your Rails credentials:
 
 ```yaml
-HOST_ORIGIN: https://myapp.herokuapp.com
-ASSET_HOST: https://asdfasdf.cloudfront.net
-S3_BUCKET_NAME: myapp
-AWS_REGION: us-east-1
-AWS_ACCESS_KEY_ID: asdfasdf
-AWS_SECRET_KEY_ID: asdfasdf
+aws:
+  aws_access_key_id: YOUR_KEY_HERE
+  aws_secret_key_id: YOUR_SECRET_HERE
+  aws_region: us-east-1
+  s3_bucket_name: my-bucket-name
+
+asset_host: https://abc123.cloudfront.net
+host_origin: https://my-app.herokuapp.com
 ```
