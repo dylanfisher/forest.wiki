@@ -54,14 +54,25 @@ Origin
 
 # Rails assets
 
+Add rack-cors gem to gemfile:
+
+`gem 'rack-cors', require: 'rack/cors'`
+
+```ruby
+config.middleware.insert_before 0, Rack::Cors do
+  allow do
+    origins '*'
+    resource '*', headers: :any, methods: [:get, :post, :options]
+  end
+end
+```
+
 ```ruby
 # production.rb
 
 config.public_file_server.enabled = ENV['RAILS_SERVE_STATIC_FILES'].present?
 config.public_file_server.headers = {
-  'Cache-Control' => 'public, max-age=31536000',
-  'Access-Control-Allow-Origin' => ENV['HOST_ORIGIN'],
-  'Access-Control-Request-Method' => %w{GET OPTIONS}.join(',')
+  'Cache-Control' => 'public, max-age=31536000'
 }
 
 config.action_controller.asset_host = ENV['ASSET_HOST']
