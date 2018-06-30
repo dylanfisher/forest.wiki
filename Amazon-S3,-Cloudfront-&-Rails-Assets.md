@@ -63,6 +63,8 @@ Add rack-cors gem to gemfile:
 `gem 'rack-cors', require: 'rack/cors'`
 
 ```ruby
+# application.rb
+
 config.middleware.insert_before 0, Rack::Cors do
   allow do
     origins '*'
@@ -79,22 +81,22 @@ config.public_file_server.headers = {
   'Cache-Control' => 'public, max-age=31536000'
 }
 
-config.action_controller.asset_host = ENV['ASSET_HOST']
+config.action_controller.asset_host = Rails.application.credentials.dig(:asset_host)
 
 config.paperclip_defaults = {
   storage: :s3,
   preserve_files: true,
-  s3_region: ENV['AWS_REGION'],
+  s3_region: Rails.application.credentials.dig(:aws, :aws_region),
   s3_credentials: {
-    bucket: ENV['S3_BUCKET_NAME'],
-    access_key_id: ENV['AWS_ACCESS_KEY_ID'],
-    secret_access_key: ENV['AWS_SECRET_KEY_ID']
+    bucket: Rails.application.credentials.dig(:aws, :s3_bucket_name),
+    access_key_id: Rails.application.credentials.dig(:aws, :aws_access_key_id),
+    secret_access_key: Rails.application.credentials.dig(:aws, :aws_secret_key_id)
   },
   url: ':s3_alias_url',
   path: '/production/:class/:attachment/:id_partition/:style/:filename',
-  s3_headers: { 'Expires' => 1.year.from_now.httpdate },
+  s3_headers: { 'Cache-Control' => 'public, max-age=31536000' },
   s3_protocol: :https,
-  s3_host_alias: ENV['ASSET_HOST'].sub(/^https?:\/\//, '')
+  s3_host_alias: Rails.application.credentials.dig(:asset_host).sub(/^https?:\/\//, '')
 }
 ```
 
