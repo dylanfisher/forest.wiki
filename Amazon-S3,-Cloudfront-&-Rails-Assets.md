@@ -27,6 +27,7 @@ User the attach existing policies directly option and select `AmazonS3FullAccess
 ### Create new distribution for Heroku
 
 Origin domain name `my-new-app.herokuapp.com`
+
 Origin ID `Heroku`
 
 Use default settings except for the following custom Whitelist Headers in the Default Cache Behavior Settings:
