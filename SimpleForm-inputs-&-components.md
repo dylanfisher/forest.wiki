@@ -29,7 +29,7 @@ Then, in your model:
 
 And in your form:
 
-`<%= f.input :metadata, as: :repeater %>`
+`<%= f.input :additional_metadata, as: :repeater %>`
 
 ## collage_input.rb
 Create a collage of Media Items that you can drag to rearrange on a resizable canvas.
