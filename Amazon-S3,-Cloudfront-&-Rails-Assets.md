@@ -20,7 +20,28 @@ US East (N. Virginia) region by default
 
 ### Create a new user with programmatic access
 
-User the attach existing policies directly option and select `AmazonS3FullAccess`.
+Add an inline policy that gives full S3 permissions to this user for a single bucket:
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Action": "s3:ListAllMyBuckets",
+            "Effect": "Allow",
+            "Resource": "arn:aws:s3:::*"
+        },
+        {
+            "Action": "s3:*",
+            "Effect": "Allow",
+            "Resource": [
+                "arn:aws:s3:::my-bucket-name",
+                "arn:aws:s3:::my-bucket-name/*"
+            ]
+        }
+    ]
+}
+```
 
 # CloudFront
 
