@@ -50,6 +50,22 @@ has_many :media_items, through: :collage_block_items
 accepts_nested_attributes_for :collage_block_items, allow_destroy: true, reject_if: :all_blank
 ```
 
+```ruby
+# collage_block_item.rb
+belongs_to :media_item, optional: true, touch: true
+belongs_to :collage_block, optional: true, touch: true
+```
+
+Allow the following params in your controller or block:
+
+```ruby
+:collage_height_ratio, 
+collage_block_items_attributes: [
+  :id, :_destroy, :media_item_id, :collage_block_id,
+  :collage_position_left, :collage_position_top, :collage_z_index, :collage_item_width, :collage_item_height
+]
+```
+
 ```erb
 <%# /app/views/blocks/collage_block/_edit.html.erb %>
 <%= f.association :collage_block_items, as: :collage %>
