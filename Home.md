@@ -29,3 +29,7 @@ config.require_master_key = true
 ### Amazon S3 and Cloudfront
 
 [Configure Amazon S3 and Cloudfront](https://github.com/dylanfisher/forest/wiki/Amazon-S3,-Cloudfront-&-Rails-Assets).
+
+### Configure DNS
+
+Once everything is pushed to Heroku and running properly, configure your DNS and update production.rb to force SSL.
