@@ -4,6 +4,8 @@
 
 US East (N. Virginia) region by default
 
+Add a project tag to help with billing organization.
+
 ### Set CORS policy
 
 ```
