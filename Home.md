@@ -1,1 +1,29 @@
-Welcome to the forest wiki!
+## Creating a new app on Heroku using Amazon S3 and Cloudfront
+
+`rails new my-app --database=postgresql --skip-yarn --skip-active-storage --skip-action-cable --skip-coffee --skip-turbolinks --skip-test`
+
+Follow [installation instructions](https://github.com/dylanfisher/forest#installation).
+
+### Heroku
+
+Create a new Heroku application with the following addons
+
+- Postgres
+- Memcached Cloud
+
+Set the Heroku git remote
+
+`heroku git:remote -a my-app`
+
+Require Rails `master_key` and set master key ENV variable on Heroku
+
+```ruby
+# production.rb
+config.require_master_key = true
+```
+
+`heroku config:set RAILS_MASTER_KEY=123456789`
+
+### Amazon S3 and Cloudfront
+
+[Configure Amazon S3 and Cloudfront](https://github.com/dylanfisher/forest/wiki/Amazon-S3,-Cloudfront-&-Rails-Assets).
