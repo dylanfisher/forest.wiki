@@ -1,5 +1,7 @@
 ## Creating a new app on Heroku using Amazon S3 and Cloudfront
 
+### Create new Rails app
+
 `rails new my-app --database=postgresql --skip-yarn --skip-active-storage --skip-action-cable --skip-coffee --skip-turbolinks --skip-test`
 
 Follow [installation instructions](https://github.com/dylanfisher/forest#installation).
