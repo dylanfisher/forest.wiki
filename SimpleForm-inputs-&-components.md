@@ -11,8 +11,11 @@ Render a date or datetime input using a jQuery UI datepicker.
 A sortable gallery of Media Items.
 
 `rails g forest:block SlideshowBlock`
+
 `rails g model SlideshowBlockSlide slideshow_block:references media_item:references position:integer`
+
 `has_many_ordered :media_items, through: :slideshow_block_slides`
+
 `<%= f.association :images, as: :gallery, sortable: true %>`
 
 ## image_input.rb
