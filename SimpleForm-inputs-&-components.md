@@ -16,6 +16,13 @@ A sortable gallery of Media Items.
 
 `has_many_ordered :media_items, through: :slideshow_block_slides`
 
+```ruby
+# slideshow_block_slide.rb
+# associations must be set to optional
+belongs_to :media_item, optional: true
+belongs_to :slideshow_block, optional: true
+```
+
 `<%= f.association :images, as: :gallery, sortable: true %>`
 
 ## image_input.rb
