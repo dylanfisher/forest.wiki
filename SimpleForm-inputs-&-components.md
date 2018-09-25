@@ -44,6 +44,10 @@ And in your form:
 
 `<%= f.input :additional_metadata, as: :repeater %>`
 
+And allow the params in your controller:
+
+`additional_metadata: [:key, :value]`
+
 ## collage_input.rb
 Create a collage of Media Items that you can drag to rearrange on a resizable canvas.
 
