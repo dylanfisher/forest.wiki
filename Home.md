@@ -6,6 +6,8 @@
 
 Follow [installation instructions](https://github.com/dylanfisher/forest#installation).
 
+You may want to install [Forest Assets](https://github.com/dylanfisher/forest-assets) to bootstrap CSS and Javascript setup.
+
 ### Heroku
 
 Create a new Heroku application with the following addons
