@@ -109,6 +109,8 @@ asset_host: https://abc123.cloudfront.net
 host_origin: https://my-app.herokuapp.com
 ```
 
+Configure Paperclip and public file headers:
+
 ```ruby
 # production.rb
 
