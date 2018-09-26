@@ -96,6 +96,19 @@ config.middleware.insert_before 0, Rack::Cors do
 end
 ```
 
+Add the following to your Rails credentials:
+
+```yaml
+aws:
+  aws_access_key_id: YOUR_KEY_HERE
+  aws_secret_key_id: YOUR_SECRET_HERE
+  aws_region: us-east-1
+  s3_bucket_name: my-bucket-name
+
+asset_host: https://abc123.cloudfront.net
+host_origin: https://my-app.herokuapp.com
+```
+
 ```ruby
 # production.rb
 
@@ -121,17 +134,4 @@ config.paperclip_defaults = {
   s3_protocol: :https,
   s3_host_alias: Rails.application.credentials.dig(:asset_host).sub(/^https?:\/\//, '')
 }
-```
-
-Add the following to your Rails credentials:
-
-```yaml
-aws:
-  aws_access_key_id: YOUR_KEY_HERE
-  aws_secret_key_id: YOUR_SECRET_HERE
-  aws_region: us-east-1
-  s3_bucket_name: my-bucket-name
-
-asset_host: https://abc123.cloudfront.net
-host_origin: https://my-app.herokuapp.com
 ```
