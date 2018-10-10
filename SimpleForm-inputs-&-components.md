@@ -23,7 +23,7 @@ belongs_to :media_item, optional: true
 belongs_to :slideshow_block, optional: true
 ```
 
-`<%= f.association :images, as: :gallery, sortable: true %>`
+`<%= f.association :media_items, as: :gallery, sortable: true %>`
 
 ## image_input.rb
 A single image association.
