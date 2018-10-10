@@ -28,6 +28,10 @@ config.require_master_key = true
 
 `heroku config:set RAILS_MASTER_KEY=123456789`
 
+Schedule Heroku Postgres backups
+
+`heroku pg:backups:schedule DATABASE_URL --at '05:00 America/New_York'`
+
 ### Amazon S3 and Cloudfront
 
 [Configure Amazon S3 and Cloudfront](https://github.com/dylanfisher/forest/wiki/Amazon-S3,-Cloudfront-&-Rails-Assets).
