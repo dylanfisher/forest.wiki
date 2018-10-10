@@ -23,6 +23,12 @@ belongs_to :media_item, optional: true
 belongs_to :slideshow_block, optional: true
 ```
 
+```ruby
+def self.permitted_params
+  [media_item_ids: []]
+end
+```
+
 `<%= f.association :media_items, as: :gallery, sortable: true %>`
 
 ## image_input.rb
