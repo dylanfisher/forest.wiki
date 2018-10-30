@@ -10,27 +10,7 @@ You may want to install [Forest Assets](https://github.com/dylanfisher/forest-as
 
 ### Heroku
 
-Create a new Heroku application with the following addons
-
-- Postgres
-- Memcached Cloud
-
-Set the Heroku git remote
-
-`heroku git:remote -a my-app`
-
-Require Rails `master_key` and set master key ENV variable on Heroku
-
-```ruby
-# production.rb
-config.require_master_key = true
-```
-
-`heroku config:set RAILS_MASTER_KEY=123456789`
-
-Schedule Heroku Postgres backups
-
-`heroku pg:backups:schedule DATABASE_URL --at '05:00 America/New_York'`
+[Configure Heroku and provision add-ons](https://github.com/dylanfisher/forest/wiki/Heroku)
 
 ### Amazon S3 and Cloudfront
 
