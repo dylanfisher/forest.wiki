@@ -1,0 +1,32 @@
+# Heroku
+
+### Create a new Heroku application with the following add-ons
+
+- Postgres
+- Memcached Cloud
+
+### Set the Heroku git remote
+
+`heroku git:remote -a my-app`
+
+### Set Rails master key
+
+Require Rails `master_key` and set master key ENV variable on Heroku
+
+```ruby
+# production.rb
+config.require_master_key = true
+```
+
+`heroku config:set RAILS_MASTER_KEY=123456789`
+
+### Schedule Heroku Postgres backups
+
+`heroku pg:backups:schedule DATABASE_URL --at '05:00 America/New_York'`
+
+### PaperTrail add-on for logging
+
+Log Filters:
+
+Regex: `at=info .*status=(2\d{2}|3\d{2})?`
+Description: `Remove 200 and 300 requests`
