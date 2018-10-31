@@ -24,6 +24,8 @@ config.require_master_key = true
 
 `heroku pg:backups:schedule DATABASE_URL --at '05:00 America/New_York'`
 
+You may also want to enable database backups that are stored in S3 for long term storage. Information on how to do this can be found at [https://github.com/dylanfisher/heroku-database-backups](https://github.com/dylanfisher/heroku-database-backups).
+
 ### PaperTrail add-on for logging
 
 Log Filters:
