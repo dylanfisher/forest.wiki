@@ -10,7 +10,7 @@ end
 ```
 
 ```erb
-<%# _additional_inputs.html.erb %>
+<%# admin/pages/_additional_inputs.html.erb %>
 
 <% if @page.try(:slug).present? %>
   <% begin %>
@@ -22,6 +22,8 @@ end
 ```
 
 ```erb
+<%# admin/pages/_home_page_settings.html.erb %>
+
 <div class="panel panel-default" data-collapse-parent>
   <div class="panel-heading">
     <h3 class="panel-title">
