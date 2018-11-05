@@ -1,5 +1,14 @@
 # Heroku
 
+### Rails configuration
+
+Configure `puma.rb` and create `Procfile` with the following:
+
+```
+web: bundle exec puma -C config/puma.rb
+release: bundle exec rake db:migrate
+```
+
 ### Create a new Heroku application with the following add-ons
 
 - Postgres
