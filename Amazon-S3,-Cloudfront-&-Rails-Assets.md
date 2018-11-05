@@ -53,6 +53,8 @@ Origin domain name `my-new-app.herokuapp.com`
 
 Origin ID `Heroku`
 
+Origin Protocol Policy `Match Viewer`
+
 Use default settings except for the following custom Whitelist Headers in the Default Cache Behavior Settings:
 
 ```
