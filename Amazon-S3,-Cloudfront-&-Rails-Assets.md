@@ -4,6 +4,10 @@
 
 US East (N. Virginia) region by default
 
+Manage public access control lists (ACLs) for this bucket should both be disabled. Paperclip images uploaded to S3 need to be public. 
+
+Manage public bucket policies for this bucket can be set to recommended settings. 
+
 Add a project tag to help with billing organization.
 
 ### Set CORS policy
