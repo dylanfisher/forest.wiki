@@ -75,7 +75,7 @@ Use default settings
 
 ### Create a behavior for the S3 bucket
 
-Path Pattern: `/production/*`
+Path Pattern: `production/*`
 
 Whitelist Headers:
 
