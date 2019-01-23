@@ -102,6 +102,11 @@ config.middleware.insert_before 0, Rack::Cors do
 end
 ```
 
+Configure Rack to gzip static content
+```ruby
+config.middleware.insert_after ActionDispatch::Static, Rack::Deflater
+```
+
 Add the following to your Rails credentials:
 
 ```yaml
