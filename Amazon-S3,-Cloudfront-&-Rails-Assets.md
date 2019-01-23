@@ -104,6 +104,8 @@ end
 
 Configure Rack to gzip static content
 ```ruby
+# application.rb
+
 config.middleware.insert_after ActionDispatch::Static, Rack::Deflater
 ```
 
