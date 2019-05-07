@@ -19,3 +19,7 @@ You may want to install [Forest Assets](https://github.com/dylanfisher/forest-as
 ### Configure DNS
 
 Once everything is pushed to Heroku and running properly, configure your DNS and update production.rb to force SSL.
+
+### Launch Checklist
+
+When the time comes to launch the site, don't forget [these checklist items](https://github.com/dylanfisher/forest/wiki/Website-Launch-Checklist).
