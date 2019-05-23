@@ -80,12 +80,29 @@ has_many :collage_block_items, dependent: :destroy
 has_many :media_items, through: :collage_block_items
 
 accepts_nested_attributes_for :collage_block_items, allow_destroy: true, reject_if: :all_blank
+
+def collage_canvas_styles
+  styles = []
+  styles << "height: 0px"
+  styles << "padding-bottom: #{collage_height_ratio}%"
+  styles.join('; ')
+end
 ```
 
 ```ruby
 # collage_block_item.rb
 belongs_to :media_item, optional: true, touch: true
 belongs_to :collage_block, optional: true, touch: true
+
+def css_styles
+  styles = []
+  styles << "width: #{collage_item_width}%"
+  styles << "height: #{collage_item_height}%"
+  styles << "top: #{collage_position_top}%"
+  styles << "left: #{collage_position_left}%"
+  styles << "z-index: #{collage_z_index}"
+  styles.join('; ')
+end
 ```
 
 Allow the following params in your controller or block:
@@ -101,6 +118,17 @@ collage_block_items_attributes: [
 ```erb
 <%# /app/views/blocks/collage_block/_edit.html.erb %>
 <%= f.association :collage_block_items, as: :collage %>
+```
+
+```erb
+<%= content_tag :div, class: 'collage-block__canvas', style: block.collage_canvas_styles do %>
+  <% block.collage_block_items.each do |collage_block_item| %>
+    <%= content_tag :div, class: 'collage-block__item', style: collage_block_item.css_styles do %>
+      <%= lazy_image collage_block_item.media_item, size: :medium, mobile_size: :medium, class: 'collage-block__image' %>
+      <%= content_tag :div, md(collage_block_item.media_item.caption), class: 'image-caption caption' if collage_block_item.media_item.caption.present? %>
+    <% end %>
+  <% end %>
+<% end %>
 ```
 
 If you need to add additional fields to the collage items, you can insert them into the edit view by creating a partial at the following location:
