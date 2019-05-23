@@ -121,6 +121,7 @@ collage_block_items_attributes: [
 ```
 
 ```erb
+<%# /app/views/blocks/collage_block/_show.html.erb %>
 <%= content_tag :div, class: 'collage-block__canvas', style: block.collage_canvas_styles do %>
   <% block.collage_block_items.each do |collage_block_item| %>
     <%= content_tag :div, class: 'collage-block__item', style: collage_block_item.css_styles do %>
