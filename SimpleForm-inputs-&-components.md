@@ -131,6 +131,18 @@ collage_block_items_attributes: [
 <% end %>
 ```
 
+```scss
+// Collage Block
+
+.collage-block__canvas {
+  position: relative;
+}
+
+.collage-block__item {
+  position: absolute;
+}
+```
+
 If you need to add additional fields to the collage items, you can insert them into the edit view by creating a partial at the following location:
 
 `/app/views/blocks/collage_block/_collage_fields.html.erb`
