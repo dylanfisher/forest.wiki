@@ -125,8 +125,7 @@ collage_block_items_attributes: [
 <%= content_tag :div, class: 'collage-block__canvas', style: block.collage_canvas_styles do %>
   <% block.collage_block_items.each do |collage_block_item| %>
     <%= content_tag :div, class: 'collage-block__item', style: collage_block_item.css_styles do %>
-      <%= lazy_image collage_block_item.media_item, size: :medium, mobile_size: :medium, class: 'collage-block__image' %>
-      <%= content_tag :div, md(collage_block_item.media_item.caption), class: 'image-caption caption' if collage_block_item.media_item.caption.present? %>
+      <%= image_tag collage_block_item.media_item.attachment.url(:medium), class: 'collage-block__image' %>
     <% end %>
   <% end %>
 <% end %>
