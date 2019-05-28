@@ -43,3 +43,13 @@ Regex: `at=info .*status=(2\d{2}|3\d{2})?`
 Description: `Remove 200 and 300 requests`
 
 Create an S3 bucket for [log archives](https://help.papertrailapp.com/kb/how-it-works/automatic-s3-archive-export).
+
+## Staging environment
+
+### Create an additional Heroku git remote
+
+`git remote add staging git@heroku.my-app-staging.git`
+
+### Linking local branches to remote apps
+
+`git push staging development:master`
