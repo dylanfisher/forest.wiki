@@ -44,7 +44,7 @@ Description: `Remove 200 and 300 requests`
 
 Create an S3 bucket for [log archives](https://help.papertrailapp.com/kb/how-it-works/automatic-s3-archive-export).
 
-## Staging environment
+## Working with a Staging environment
 
 ### Create an additional Heroku git remote
 
