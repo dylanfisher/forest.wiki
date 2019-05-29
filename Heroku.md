@@ -48,7 +48,7 @@ Create an S3 bucket for [log archives](https://help.papertrailapp.com/kb/how-it-
 
 ### Create an additional Heroku git remote
 
-`git remote add staging git@heroku.my-app-staging.git`
+`heroku git:remote --remote staging -a my-app-staging`
 
 ### Linking local branches to remote apps
 
