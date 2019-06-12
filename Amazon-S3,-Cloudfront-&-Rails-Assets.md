@@ -4,9 +4,16 @@
 
 US East (N. Virginia) region by default
 
-Manage public access control lists (ACLs) for this bucket should both be disabled. Paperclip images uploaded to S3 need to be public. 
+Permissions:
 
-Manage public bucket policies for this bucket can be set to recommended settings. 
+- Block public access to buckets and objects granted through new access control lists (ACLs)
+  - Off
+- Block public access to buckets and objects granted through any access control lists (ACLs)
+  - Off
+- Block public access to buckets and objects granted through new public bucket policies
+  - On
+- Block public and cross-account access to buckets and objects through any public bucket policies
+  - On
 
 Add a `project` tag to help with billing organization.
 
