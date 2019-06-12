@@ -8,7 +8,7 @@ Manage public access control lists (ACLs) for this bucket should both be disable
 
 Manage public bucket policies for this bucket can be set to recommended settings. 
 
-Add a project tag to help with billing organization.
+Add a `project` tag to help with billing organization.
 
 ### Set CORS policy
 
