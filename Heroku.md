@@ -44,7 +44,7 @@ Description: `Remove 200 and 300 requests`
 
 Create an S3 bucket for [log archives](https://help.papertrailapp.com/kb/how-it-works/automatic-s3-archive-export).
 
-## Working with a Staging environment
+# Working with a Staging environment
 
 ### Create an additional Heroku git remote
 
@@ -54,7 +54,7 @@ Create an S3 bucket for [log archives](https://help.papertrailapp.com/kb/how-it-
 
 `git push staging development:master`
 
-## Migrating a staging Heroku app to production Heroku app
+# Migrating a staging Heroku app to production Heroku app
 
 If you find yourself in a situation where it's easier to move a staging app to replace a production app without needing to change DNS records (e.g. if you don't control them) the following checklist is helpful. 
 
