@@ -53,3 +53,41 @@ Create an S3 bucket for [log archives](https://help.papertrailapp.com/kb/how-it-
 ### Linking local branches to remote apps
 
 `git push staging development:master`
+
+## Migrating a staging Heroku app to production Heroku app
+
+If you find yourself in a situation where it's easier to move a staging app to replace a production app without needing to change DNS records (e.g. if you don't control them) the following checklist is helpful. 
+
+### Launch checklist
+
+1. remove http auth
+
+#### On new-app
+
+`heroku pg:backups:capture && heroku pg:backups:download`
+
+`mv latest.dump ../old_app/db/old_app.dump`
+
+#### On old-app
+
+`heroku maintenance:on`
+
+`heroku config:set RAILS_MASTER_KEY=123456789`
+
+`heroku pg:reset DATABASE_URL`
+
+`r forest:db:import_to_heroku`
+
+`heroku repo:reset`
+
+#### On new-app
+
+`git push --force production master`
+
+`heroku maintenance:off --remote production`
+
+### Post launch
+
+1. clear forest cache
+1. configure asset_host in production.rb
+1. configure add-ons
