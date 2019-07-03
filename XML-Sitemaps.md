@@ -1,4 +1,4 @@
-This is a quick pattern that can be used to generate sitemaps for small or medium sized projects, where the contents of the sitemap can fit easily into a single file. For larger or more complex sites, you may want to use a more robust solution. 
+This is a quick pattern that can be used to generate sitemaps for small or medium sized projects, where the contents of the sitemap can fit into a single file. For larger or more complex sites, you may want to use a more robust solution. 
 
 ## Add builder to Gemfile
 
@@ -30,11 +30,11 @@ end
 cache Page.cache_key, expires_in: 4.weeks do
   xml.instruct! :xml, version: '1.0'
   xml.tag! 'urlset',
-           'xmlns' =>
-           'http://www.sitemaps.org/schemas/sitemap/0.9', 'xmlns:xsi' =>
-           'http://www.w3.org/2001/XMLSchema-instance', 'xmlns:image' =>
-           'http://www.google.com/schemas/sitemap-image/1.1', 'xsi:schemaLocation' =>
-            'http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd http://www.google.com/schemas/sitemap-image/1.1 http://www.google.com/schemas/sitemap-image/1.1/sitemap-image.xsd' do
+           'xmlns' => 'http://www.sitemaps.org/schemas/sitemap/0.9',
+           'xmlns:xhtml' => 'http://www.w3.org/1999/xhtml',
+           'xmlns:xsi' => 'http://www.w3.org/2001/XMLSchema-instance',
+           'xmlns:image' => 'http://www.google.com/schemas/sitemap-image/1.1',
+           'xsi:schemaLocation' => 'http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd http://www.google.com/schemas/sitemap-image/1.1 http://www.google.com/schemas/sitemap-image/1.1/sitemap-image.xsd' do
     xml << render('sitemap/pages', pages: @pages)
   end
 end
@@ -45,7 +45,18 @@ end
 
 pages.each do |page|
   xml.url do
-    xml.loc page_url(page.path)
+    if I18n.available_locales.length > 1
+      xml.loc "#{page_url(page.path, locale: I18n.default_locale)}"
+    else
+      xml.loc page_url(page.path)
+    end
+
+    if I18n.available_locales.length > 1
+      I18n.available_locales.each do |locale|
+        xml.tag! 'xhtml:link', rel: 'alternate', hreflang: locale, href: "#{page_url(page.path, locale: locale)}"
+      end
+    end
+
     xml.lastmod page.updated_at.to_date
 
     page.typical_media_items.each do |media_item|
