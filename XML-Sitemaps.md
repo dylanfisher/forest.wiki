@@ -46,14 +46,14 @@ end
 pages.each do |page|
   xml.url do
     if I18n.available_locales.length > 1
-      xml.loc "#{page_url(page.path, locale: I18n.default_locale)}"
+      xml.loc page_url(page.path, locale: I18n.default_locale)
     else
       xml.loc page_url(page.path)
     end
 
     if I18n.available_locales.length > 1
       I18n.available_locales.each do |locale|
-        xml.tag! 'xhtml:link', rel: 'alternate', hreflang: locale, href: "#{page_url(page.path, locale: locale)}"
+        xml.tag! 'xhtml:link', rel: 'alternate', hreflang: locale, href: page_url(page.path, locale: locale)
       end
     end
 
