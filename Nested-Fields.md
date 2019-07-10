@@ -27,18 +27,26 @@ end
 ```erb
 <%# app/views/blocks/accordion_block/_edit.html.erb %>
 
-<% partial_name = 'blocks/accordion_block/accordion_block_item_fields' %>
 <div class="sortable-field-set">
   <%= f.simple_fields_for :accordion_block_items do |record| %>
-    <%= render partial_name, f: record %>
+    <%= render 'blocks/accordion_block/accordion_block_item_fields', f: record %>
   <% end %>
+  <%= link_to_add_association 'Add item', 
+                              f, 
+                              :accordion_block_items, 
+                              partial: 'blocks/accordion_block/accordion_block_item_fields',
+                              class: 'btn btn-default',
+                              data: {
+                                association_insertion_node: 'this',
+                                association_insertion_method: 'before'
+                              } %>
 </div>
 ```
 
 ```erb
 <%# /app/views/blocks/accordion_block/_accordion_block_item_fields.html.erb %>
 
-<div class="nested-fields sortable-field col-sm-12">
+<div class="nested-fields sortable-field">
   <div class="panel panel-default">
     <div class="panel-heading sortable-field-set__handle">
       <h3 class="panel-title">
