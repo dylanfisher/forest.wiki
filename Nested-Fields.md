@@ -1,4 +1,4 @@
-## has_many -> sorted by position
+## `has_many` sorted by position
 
 ```ruby
 # rails g forest:block AccordionBlock
