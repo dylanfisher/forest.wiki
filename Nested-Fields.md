@@ -28,12 +28,11 @@ end
 <%# app/views/blocks/accordion_block/_edit.html.erb %>
 
 <% partial_name = 'blocks/accordion_block/accordion_block_item_fields' %>
-<div class="sortable-field-set row">
+<div class="sortable-field-set">
   <%= f.simple_fields_for :accordion_block_items do |record| %>
     <%= render partial_name, f: record %>
   <% end %>
 </div>
-<%= link_to_add_association 'Add item', f, :accordion_block_items, class: 'btn btn-default', partial: partial_name %>
 ```
 
 ```erb
