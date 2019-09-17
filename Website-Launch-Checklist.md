@@ -7,6 +7,6 @@
 ```ruby
 # Place at the top of routes.rb
 constraints host: /example.herokuapp.com/ do
-  match "/(*path)" => redirect { |params| "https://www.example.com/#{params[:path]}"}, via: [:get]
+  match "/(*path)" => redirect { |params| "https://www.example.com/#{params[:path]}" }, via: [:get]
 end
 ```
