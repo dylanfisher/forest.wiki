@@ -2,3 +2,11 @@
 - Confirm HTTPS is enabled
 - Confirm 404 pages exist
 - Double check ENV variables are appropriate for production environment. Action Mailer hosts, asset host, etc.
+- Redirect staging domain name to production
+
+```ruby
+# Place at the top of routes.rb
+constraints host: /example.herokuapp.com/ do
+  match "/(*path)" => redirect { |params| "https://www.example.com/#{params[:path]}"}, via: [:get]
+end
+```
