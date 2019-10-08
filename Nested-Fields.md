@@ -50,7 +50,7 @@ end
   <div class="panel panel-default">
     <div class="panel-heading sortable-field-set__handle">
       <h3 class="panel-title">
-        <%= f.object.title.presence || 'Accordion item' %>
+        <%= f.object.try(:title).presence || 'Accordion item' %>
       </h3>
     </div>
     <div class="panel-body">
