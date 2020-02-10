@@ -147,6 +147,10 @@ If you need to add additional fields to the collage items, you can insert them i
 
 `/app/views/blocks/collage_block/_collage_fields.html.erb`
 
+If you want to add the ability to insert text to a collage, specify this via the `text_box` key. The collage input will look for a `text` attribute on your collage block item. You may specify a different attribute with the `text_box_attr` option.
+
+`<%= f.association :collage_block_items, as: :collage, text_box: true %>`
+
 ## block_selector_input.rb
 Add a select input that allows you to choose a block from the current block record.
 
