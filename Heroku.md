@@ -50,6 +50,8 @@ Query: `ActionView::Template::Error`
 
 Query: `[PaperclipNotify]` (then use in your code: `logger.error "[PaperclipNotify] Error connecting to server"`)
 
+Query: `at=error code=H10`
+
 # Working with a Staging environment
 
 ### Create an additional Heroku git remote
