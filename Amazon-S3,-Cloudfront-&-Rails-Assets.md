@@ -56,6 +56,22 @@ Add an inline policy that gives full S3 permissions to this user for a single bu
 }
 ```
 
+### Shrine Configuration
+
+Forest will configure Shrine to use the following subdirectories of your S3 bucket to store media files:
+
+- `media` used to store uploaded `MediaItem` attachments
+- `cache` used to store temporarily cached direct S3 file uploads
+
+Configure a Lifecyle rule on your S3 bucket to automatically clear old files in the `cache` directory (see [Clearing Cache](https://shrinerb.com/docs/storage/s3#clearing-cache) for more information). Use the following options in your Lifecyle rule:
+
+- Add prefix or tag filter: `cache/`
+- Skip storage class transition
+- Configure expiration:
+  - Check `Current version`
+  - Expire current version of object: after `7` days from creation
+  - Check "Clean up incomplete multipart uploads after" `7` days from creation
+
 # CloudFront
 
 ### Create new distribution for Heroku
