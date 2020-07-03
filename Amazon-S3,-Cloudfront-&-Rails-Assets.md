@@ -92,6 +92,18 @@ Access-Control-Request-Method
 Origin
 ```
 
+# Image Handler
+
+Deploy a new Serverless Image Handler using the [AWS CloudFormation Template](https://docs.aws.amazon.com/solutions/latest/serverless-image-handler/deployment.html).
+
+- First create a S3 bucket named `forest-image-handler`
+- CorsEnabled: Yes
+- CorsOrigin: `*` for testing, otherwise specify the domain name. # TODO: can we specify multiple domains?
+- SourceBuckets: `forest-image-handler`
+- DeployDemoUI: No
+- LogRetentionPeriod: `1` # TODO: how important is the ability to retain these logs?
+- AutoWebP: `true` # TODO: what are the consequences of AutoWebP?
+
 # Rails assets
 
 Add rack-cors gem to gemfile:
