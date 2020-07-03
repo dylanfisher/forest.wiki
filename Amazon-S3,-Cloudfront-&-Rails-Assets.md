@@ -72,6 +72,18 @@ Configure a Lifecyle rule on your S3 bucket to automatically clear old files in 
   - Expire current version of object: after `7` days from creation
   - Check "Clean up incomplete multipart uploads after" `7` days from creation
 
+# Image Handler
+
+Deploy a new Serverless Image Handler using the [AWS CloudFormation Template](https://docs.aws.amazon.com/solutions/latest/serverless-image-handler/deployment.html).
+
+- First create a S3 bucket named `forest-image-handler`
+- CorsEnabled: Yes
+- CorsOrigin: `*` for testing, otherwise specify the domain name. # TODO: can we specify multiple domains?
+- SourceBuckets: `forest-image-handler`
+- DeployDemoUI: No
+- LogRetentionPeriod: `1` # TODO: how important is the ability to retain these logs?
+- AutoWebP: `true` # TODO: what are the consequences of AutoWebP?
+
 # CloudFront
 
 ### Create new distribution for Heroku
@@ -107,18 +119,6 @@ Access-Control-Request-Headers
 Access-Control-Request-Method
 Origin
 ```
-
-# Image Handler
-
-Deploy a new Serverless Image Handler using the [AWS CloudFormation Template](https://docs.aws.amazon.com/solutions/latest/serverless-image-handler/deployment.html).
-
-- First create a S3 bucket named `forest-image-handler`
-- CorsEnabled: Yes
-- CorsOrigin: `*` for testing, otherwise specify the domain name. # TODO: can we specify multiple domains?
-- SourceBuckets: `forest-image-handler`
-- DeployDemoUI: No
-- LogRetentionPeriod: `1` # TODO: how important is the ability to retain these logs?
-- AutoWebP: `true` # TODO: what are the consequences of AutoWebP?
 
 # Rails assets
 
