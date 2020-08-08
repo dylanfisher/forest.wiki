@@ -103,7 +103,7 @@ Configure a Lifecyle rule on your S3 bucket to automatically clear old files in 
 
 Deploy a new Serverless Image Handler using the [AWS CloudFormation Template](https://docs.aws.amazon.com/solutions/latest/serverless-image-handler/deployment.html).
 
-- First create a S3 bucket named `forest-image-handler`
+- First create an S3 bucket for your media `my-project-bucket`
 - CorsEnabled: Yes
 - CorsOrigin: `*` for testing, otherwise specify the domain name. # TODO: can we specify multiple domains?
 - SourceBuckets: `forest-image-handler`
