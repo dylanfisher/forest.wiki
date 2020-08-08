@@ -137,7 +137,9 @@ Use default settings
 
 ### Create a behavior for the S3 bucket
 
-Path Pattern: `production/*`
+Path Pattern: `production/*` (version 1)
+
+Path Pattern: `media/*` (version 2)
 
 Whitelist Headers:
 
@@ -173,6 +175,8 @@ config.middleware.insert_after ActionDispatch::Static, Rack::Deflater
 
 Add the following to your Rails credentials:
 
+Version 1
+
 ```yaml
 aws:
   aws_access_key_id: YOUR_KEY_HERE
@@ -182,6 +186,19 @@ aws:
 
 asset_host: https://abc123.cloudfront.net
 host_origin: https://my-app.herokuapp.com
+```
+
+Version 2
+
+```yaml
+s3:
+  bucket: 'my-bucket-name'
+  region: 'us-east-1'
+  access_key_id: 'YOUR_KEY_HERE'
+  secret_access_key: 'YOUR_SECRET_HERE'
+asset_host: https://abc123.cloudfront.net
+host_origin: https://my-app.herokuapp.com
+image_handler_host: https://def456.cloudfront.net
 ```
 
 Configure Paperclip and public file headers:
