@@ -47,23 +47,20 @@ end
 <%# /app/views/blocks/accordion_block/_accordion_block_item_fields.html.erb %>
 
 <div class="nested-fields sortable-field">
-  <div class="panel panel-default">
+  <div class="card">
     <div class="panel-heading sortable-field-set__handle">
-      <h3 class="panel-title">
-        <%= f.object.try(:title).presence || 'Accordion item' %>
+      <h3 class="card-header h5 sortable-field-set__handle">
+        <%= f.object.try(:title).presence || 'Slideshow item' %>
       </h3>
     </div>
-    <div class="panel-body">
-      <div class="row">
-        <div class="col-sm-6">
-          <%= f.input :title %>
-        </div>
-        <div class="col-sm-6">
-          <%= f.input :text, markdown: true %>
+    <div class="card-body">
+      <div class="row small-gutters">
+        <div class="col">
+          <%= f.association :media_item, as: :image %>
         </div>
       </div>
       <br>
-      <%= link_to_remove_association 'Remove accordion item', f, class: 'btn btn-default' %>
+      <%= link_to_remove_association 'Remove item', f, class: 'btn btn-outline-secondary' %>
     </div>
   </div>
   <div class="sortable-field-set__position">
