@@ -27,19 +27,23 @@ end
 ```erb
 <%# app/views/blocks/accordion_block/_edit.html.erb %>
 
-<div class="sortable-field-set">
-  <%= f.simple_fields_for :accordion_block_items do |record| %>
-    <%= render 'blocks/accordion_block/accordion_block_item_fields', f: record %>
-  <% end %>
-  <%= link_to_add_association 'Add item', 
-                              f, 
-                              :accordion_block_items, 
-                              partial: 'blocks/accordion_block/accordion_block_item_fields',
-                              class: 'btn btn-default',
-                              data: {
-                                association_insertion_node: 'this',
-                                association_insertion_method: 'before'
-                              } %>
+<div class="row small-gutters">
+  <div class="col">
+    <div class="sortable-field-set">
+      <%= f.simple_fields_for :slideshow_block_items do |record| %>
+        <%= render 'blocks/slideshow_block/slideshow_block_item_fields', f: record %>
+      <% end %>
+      <%= link_to_add_association 'Add item',
+                                  f,
+                                  :slideshow_block_items,
+                                  partial: 'blocks/slideshow_block/slideshow_block_item_fields',
+                                  class: 'btn btn-secondary mb-3',
+                                  data: {
+                                    association_insertion_node: 'this',
+                                    association_insertion_method: 'before'
+                                  } %>
+    </div>
+  </div>
 </div>
 ```
 
