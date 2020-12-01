@@ -212,7 +212,7 @@ host_origin: https://my-app.herokuapp.com
 image_handler_host: https://def456.cloudfront.net
 ```
 
-Configure Paperclip and public file headers:
+Configure Paperclip and public file headers (version 1 only)
 
 ```ruby
 # production.rb
