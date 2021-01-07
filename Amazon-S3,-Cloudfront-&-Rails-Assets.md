@@ -117,7 +117,7 @@ Deploy a new Serverless Image Handler using the [AWS CloudFormation Template](ht
 - First create an S3 bucket for your media `my-project-bucket`
 - CorsEnabled: Yes
 - CorsOrigin: `*` for testing, otherwise specify the domain name. # TODO: can we specify multiple domains?
-- SourceBuckets: `forest-image-handler`
+- SourceBuckets: `my-project-bucket `
 - DeployDemoUI: No
 - LogRetentionPeriod: `1` # TODO: how important is the ability to retain these logs?
 - AutoWebP: `true` # TODO: what are the consequences of AutoWebP?
