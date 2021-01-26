@@ -58,6 +58,8 @@ Query: `[Forest][Error]`
 
 Query: `at=error code=H10`
 
+Query: `Sucker Punch job error`
+
 # Working with a Staging environment
 
 ### Create an additional Heroku git remote
