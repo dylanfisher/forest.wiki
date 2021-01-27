@@ -120,7 +120,9 @@ Deploy a new Serverless Image Handler using the [AWS CloudFormation Template](ht
 - SourceBuckets: `my-project-bucket `
 - DeployDemoUI: No
 - LogRetentionPeriod: `1` # TODO: how important is the ability to retain these logs?
-- AutoWebP: `true` # TODO: what are the consequences of AutoWebP?
+- AutoWebP: `false`
+
+After creating the image handler, set the lamdba memory to 1024 and increase the timeout to 90 seconds. Then, update the Cloudfront origin and increase the Origin Response Timeout to 60 seconds.
 
 # CloudFront
 
