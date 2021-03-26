@@ -94,6 +94,8 @@ If you find yourself in a situation where it's easier to move a staging app to r
 
 #### On new-app
 
+`heroku git:remote -a my-old-app`
+
 `git push --force production master`
 
 `heroku maintenance:off --remote production`
@@ -103,3 +105,4 @@ If you find yourself in a situation where it's easier to move a staging app to r
 1. clear forest cache
 1. configure asset_host in production.rb
 1. configure add-ons
+1. restart heroku
