@@ -103,6 +103,6 @@ If you find yourself in a situation where it's easier to move a staging app to r
 ### Post launch
 
 1. clear forest cache
-1. configure asset_host in production.rb (if necessary, otherwise these should be pulled from credentials.rb)
+1. update credentials.rb with new host_origin
 1. configure add-ons
 1. restart heroku
