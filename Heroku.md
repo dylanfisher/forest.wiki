@@ -98,7 +98,7 @@ If you find yourself in a situation where it's easier to move a staging app to r
 
 `git push --force heroku master`
 
-`heroku maintenance:off --remote production`
+`heroku maintenance:off`
 
 ### Post launch
 
