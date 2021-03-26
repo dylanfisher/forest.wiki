@@ -104,5 +104,6 @@ If you find yourself in a situation where it's easier to move a staging app to r
 
 1. clear forest cache
 1. update credentials.rb with new host_origin
+1. update cloudfront Heroku origin to point to old Heroku app
 1. configure add-ons
 1. restart heroku
