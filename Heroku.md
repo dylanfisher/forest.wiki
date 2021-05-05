@@ -82,6 +82,8 @@ If you find yourself in a situation where it's easier to move a staging app to r
 
 #### On old-app
 
+`heroku pg:backups:capture && heroku pg:backups:download` back up old app's database
+
 `heroku maintenance:on`
 
 `heroku config:set RAILS_MASTER_KEY=123456789`
