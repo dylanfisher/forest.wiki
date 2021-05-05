@@ -72,7 +72,7 @@ Query: `Sucker Punch job error`
 
 # Migrating a staging Heroku app to production Heroku app
 
-If you find yourself in a situation where it's easier to move a staging app to replace a production app without needing to change DNS records (e.g. if you don't control them) the following checklist is helpful. 
+If you find yourself in a situation where it's easier to move a staging app to replace a production app without needing to change DNS records (e.g. if you don't control them) – OR if you are migrating from a teaser app hosted on Heroku to a separate full site also hosted on Heroku – the following checklist is helpful. 
 
 #### On new-app
 
