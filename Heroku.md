@@ -35,10 +35,6 @@ config.require_master_key = true
 
 You may also want to enable database backups that are stored in S3 for long term storage. Information on how to do this can be found at [https://github.com/dylanfisher/heroku-database-backups](https://github.com/dylanfisher/heroku-database-backups).
 
-### Sync staging database with production
-
-`heroku pg:copy my-app::DATABASE_URL DATABASE_URL --app my-app-staging`
-
 ### PaperTrail add-on for logging
 
 Log Filters:
@@ -69,6 +65,10 @@ Query: `Sucker Punch job error`
 ### Linking local branches to remote apps
 
 `git push staging development:master`
+
+### Sync staging database with production
+
+`heroku pg:copy my-app::DATABASE_URL DATABASE_URL --app my-app-staging`
 
 # Migrating a staging Heroku app to production Heroku app
 
