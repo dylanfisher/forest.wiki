@@ -108,6 +108,19 @@ Deploy a new Serverless Image Handler using the [AWS CloudFormation Template](ht
 
 After creating the image handler, set the lamdba memory to 1024 and increase the timeout to 90 seconds. Then, update the Cloudfront origin and increase the Origin Response Timeout to 60 seconds.
 
+In your Rails app, specify an ActiveJob queue adapter as appropriate, and add the appropriate gem to your Gemfile.
+
+For simple sites that can risk losing jobs and don't need dedicated worker dynos:
+`config.active_job.queue_adapter = :sucker_punch`
+
+For more complex sites with dedicated worker dynos:
+`config.active_job.queue_adapter = :sidekiq`
+
+And in your Procfile:
+`worker: bundle exec sidekiq -c 5 -v -q default -q mailers`
+
+You'll also need to configure Redis to use Sidekiq. If using Heroku, just install the [Heroku Redis add-on](https://elements.heroku.com/addons/heroku-redis) and Sidekiq will pick up the Redis instance via the `REDIS_URL` ENV variable set by Heroku.
+
 # CloudFront
 
 ### Create new distribution for Heroku
