@@ -134,15 +134,11 @@ Origin ID `Heroku`
 
 Origin Protocol Policy `Match Viewer`
 
-Use default settings except for the following custom Whitelist Headers in the Default Cache Behavior Settings:
+Cache key and origin requests:
 
-```
-Access-Control-Allow-Headers
-Access-Control-Allow-Methods
-Access-Control-Allow-Origin
-Access-Control-Max-Age
-Origin
-```
+- Cache policy: `CachingOptimized` policy
+- Origin request policy: `CORS-CustomOrigin`
+
 
 ### Create an origin for the S3 bucket
 
@@ -154,13 +150,10 @@ Path Pattern: `production/*` (version 1)
 
 Path Pattern: `media/*` (version 2)
 
-Whitelist Headers:
+Cache key and origin requests:
 
-```
-Access-Control-Request-Headers
-Access-Control-Request-Method
-Origin
-```
+- Cache policy: `CachingOptimized` policy
+- Origin request policy: `CORS-CustomOrigin`
 
 # Rails assets
 
