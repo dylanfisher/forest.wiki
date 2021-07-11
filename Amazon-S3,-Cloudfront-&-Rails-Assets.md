@@ -19,22 +19,6 @@ Add a `project` tag to help with billing organization.
 
 ### Set CORS policy
 
-Version 1
-
-```
-<?xml version="1.0" encoding="UTF-8"?>
-<CORSConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
-<CORSRule>
-    <AllowedOrigin>*</AllowedOrigin>
-    <AllowedMethod>GET</AllowedMethod>
-    <MaxAgeSeconds>3000</MaxAgeSeconds>
-    <AllowedHeader>*</AllowedHeader>
-</CORSRule>
-</CORSConfiguration>
-```
-
-Version 2
-
 ```
 [
     {
@@ -146,9 +130,7 @@ Use default settings
 
 ### Create a behavior for the S3 bucket
 
-Path Pattern: `production/*` (version 1)
-
-Path Pattern: `media/*` (version 2)
+Path Pattern: `media/*`
 
 Cache key and origin requests:
 
@@ -181,21 +163,6 @@ config.middleware.insert_after ActionDispatch::Static, Rack::Deflater
 
 Add the following to your Rails credentials:
 
-Version 1
-
-```yaml
-aws:
-  aws_access_key_id: YOUR_KEY_HERE
-  aws_secret_key_id: YOUR_SECRET_HERE
-  aws_region: us-east-1
-  s3_bucket_name: my-bucket-name
-
-asset_host: https://abc123.cloudfront.net
-host_origin: https://my-app.herokuapp.com
-```
-
-Version 2
-
 ```yaml
 s3:
   bucket: 'my-bucket-name'
@@ -205,33 +172,4 @@ s3:
 asset_host: https://abc123.cloudfront.net
 host_origin: https://my-app.herokuapp.com
 image_handler_host: https://def456.cloudfront.net
-```
-
-Configure Paperclip and public file headers (version 1 only)
-
-```ruby
-# production.rb
-
-config.public_file_server.enabled = ENV['RAILS_SERVE_STATIC_FILES'].present?
-config.public_file_server.headers = {
-  'Cache-Control' => 'public, max-age=31536000'
-}
-
-config.action_controller.asset_host = Rails.application.credentials.dig(:asset_host)
-
-config.paperclip_defaults = {
-  storage: :s3,
-  preserve_files: true,
-  s3_region: Rails.application.credentials.dig(:aws, :aws_region),
-  s3_credentials: {
-    bucket: Rails.application.credentials.dig(:aws, :s3_bucket_name),
-    access_key_id: Rails.application.credentials.dig(:aws, :aws_access_key_id),
-    secret_access_key: Rails.application.credentials.dig(:aws, :aws_secret_key_id)
-  },
-  url: ':s3_alias_url',
-  path: '/production/:class/:attachment/:id_partition/:style/:filename',
-  s3_headers: { 'Cache-Control' => 'public, max-age=31536000' },
-  s3_protocol: :https,
-  s3_host_alias: Rails.application.credentials.dig(:asset_host).sub(/^https?:\/\//, '')
-}
 ```
