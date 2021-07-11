@@ -153,7 +153,7 @@ Path Pattern: `media/*` (version 2)
 Cache key and origin requests:
 
 - Cache policy: `CachingOptimized` policy
-- Origin request policy: `CORS-CustomOrigin`
+- Origin request policy: `CORS-S3Origin`
 
 # Rails assets
 
