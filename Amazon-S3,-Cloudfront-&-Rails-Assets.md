@@ -108,6 +108,8 @@ Deploy a new Serverless Image Handler using the [AWS CloudFormation Template](ht
 
 After creating the image handler, set the lamdba memory to 1024 and increase the timeout to 90 seconds. Then, update the Cloudfront origin and increase the Origin Response Timeout to 60 seconds.
 
+### ActiveJob
+
 In your Rails app, specify an ActiveJob queue adapter as appropriate, and add the appropriate gem to your Gemfile.
 
 For simple sites that can risk losing jobs and don't need dedicated worker dynos:
