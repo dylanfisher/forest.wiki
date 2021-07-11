@@ -117,7 +117,7 @@ For more complex sites with dedicated worker dynos:
 `config.active_job.queue_adapter = :sidekiq`
 
 And in your Procfile:
-`worker: bundle exec sidekiq -c 5 -v -q default -q mailers`
+`worker: bundle exec sidekiq -c 5 -q default -q mailers`
 
 You'll also need to configure Redis to use Sidekiq. If using Heroku, just install the [Heroku Redis add-on](https://elements.heroku.com/addons/heroku-redis) and Sidekiq will pick up the Redis instance via the `REDIS_URL` ENV variable set by Heroku.
 
