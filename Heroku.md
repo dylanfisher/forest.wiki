@@ -42,6 +42,9 @@ Log Filters:
 Regex: `at=info .*status=(2\d{2}|3\d{2})?`
 Description: `Remove 200 and 300 requests`
 
+Regex: ` app\/worker\.\d* .*INFO: (start|done)`
+Description: `Remove worker job start/done notice`
+
 Create an S3 bucket for [log archives](https://help.papertrailapp.com/kb/how-it-works/automatic-s3-archive-export).
 
 Helpful alerts:
