@@ -9,6 +9,12 @@ web: bundle exec puma -C config/puma.rb
 release: bundle exec rake db:migrate
 ```
 
+For apps running Sidekiq in a background worker:
+
+```
+worker: bundle exec sidekiq -c ${RAILS_MAX_THREADS:-5} -q default -q mailers
+```
+
 ### Create a new Heroku application with the following add-ons
 
 - Postgres
