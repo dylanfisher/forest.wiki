@@ -71,6 +71,13 @@ Query: `Sucker Punch job error`
 
 `heroku git:remote --remote staging -a my-app-staging`
 
+Set any necessary ENV variables on the staging app:
+
+- `heroku config:set RAILS_MASTER_KEY=abcdef12345 --remote staging`
+- `heroku config:set DISABLE_ASSET_HOST=true --remote staging`
+- `heroku config:set MAILER_ASSET_HOST=https://my-app-staging.herokuapp.com --remote staging`
+- `heroku config:set FOREST_SHRINE_KEEP_FILES=true --remote staging`
+
 ### Linking local branches to remote apps
 
 `git push staging development:master`
