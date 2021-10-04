@@ -52,11 +52,9 @@ end
 
 <div class="nested-fields sortable-field">
   <div class="card">
-    <div class="panel-heading sortable-field-set__handle">
-      <h3 class="card-header h5 sortable-field-set__handle">
-        <%= f.object.try(:title).presence || 'Slideshow item' %>
-      </h3>
-    </div>
+    <h3 class="card-header h5 sortable-field-set__handle">
+    <%= f.object.try(:title).presence || 'Slideshow item' %>
+    </h3>
     <div class="card-body">
       <div class="row small-gutters">
         <div class="col">
