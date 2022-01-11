@@ -19,6 +19,7 @@ worker: bundle exec sidekiq -c ${RAILS_MAX_THREADS:-5} -q default -q mailers
 
 - Postgres
 - Memcached Cloud
+- Redis (For apps running Sidekiq)
 
 ### Set the Heroku git remote
 
