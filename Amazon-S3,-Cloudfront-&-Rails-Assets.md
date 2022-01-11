@@ -6,14 +6,7 @@ US East (N. Virginia) region by default
 
 Permissions:
 
-- Block public access to buckets and objects granted through new access control lists (ACLs)
-  - Off
-- Block public access to buckets and objects granted through any access control lists (ACLs)
-  - Off
-- Block public access to buckets and objects granted through new public bucket policies
-  - On
-- Block public and cross-account access to buckets and objects through any public bucket policies
-  - On
+- Block public access to the bucket (the default Amazon recommendation). An origin access identity (OAI) will be used to allow viewing all S3 uploads via the Cloudfront host.
 
 Add a `project` tag to help with billing organization.
 
@@ -141,7 +134,7 @@ Cache key and origin requests:
 
 ### Create an origin for the S3 bucket
 
-Use default settings
+- S3 bucket access: Choose `Yes use OAI (bucket can restrict access to only CloudFront)` and press the "Create new OAI" button, and check the update bucket policy to allow access.
 
 ### Create a behavior for the S3 bucket
 
