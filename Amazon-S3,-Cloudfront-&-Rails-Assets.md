@@ -138,13 +138,8 @@ Cache key and origin requests:
 
 ### Create two behaviors for the S3 bucket
 
-Behavior 1:
-
-Path Pattern: `media/*`
-
-Behavior 2:
-
-Path Pattern: `forest/*`
+- Path Pattern: `media/*`
+- Path Pattern: `forest/*`
 
 Cache key and origin requests for both behaviors:
 
