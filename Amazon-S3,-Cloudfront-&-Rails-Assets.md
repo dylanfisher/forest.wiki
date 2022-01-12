@@ -131,6 +131,10 @@ Cache key and origin requests:
 - Cache policy: `CachingOptimized` policy
 - Origin request policy: `CORS-CustomOrigin`
 
+### Create a custom domain name for the distribution
+
+- Add a CNAME record for the custom domain name that points to the Cloudfront distribution. e.g. CNAME `media.mywebsite.com` -> `abcde12345.cloudfront.net`
+- TODO: troubleshoot and/or verify this works
 
 ### Create an origin for the S3 bucket
 
