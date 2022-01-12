@@ -136,11 +136,17 @@ Cache key and origin requests:
 
 - S3 bucket access: Choose `Yes use OAI (bucket can restrict access to only CloudFront)` and press the "Create new OAI" button, and check the update bucket policy to allow access.
 
-### Create a behavior for the S3 bucket
+### Create two behaviors for the S3 bucket
+
+Behavior 1:
 
 Path Pattern: `media/*`
 
-Cache key and origin requests:
+Behavior 2:
+
+Path Pattern: `forest/*`
+
+Cache key and origin requests for both behaviors:
 
 - Cache policy: `CachingOptimized` policy
 - Origin request policy: `CORS-S3Origin`
