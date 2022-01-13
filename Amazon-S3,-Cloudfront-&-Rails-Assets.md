@@ -116,6 +116,8 @@ And in your Procfile:
 
 You'll also need to configure Redis to use Sidekiq. If using Heroku, just install the [Heroku Redis add-on](https://elements.heroku.com/addons/heroku-redis) and Sidekiq will pick up the Redis instance via the `REDIS_URL` ENV variable set by Heroku.
 
+You may need to fix TLS SSL issues related to Sidekiq on Heroku. See this for more info https://stackoverflow.com/a/65845804/1986068. 
+
 # CloudFront
 
 ### Create new distribution for Heroku
