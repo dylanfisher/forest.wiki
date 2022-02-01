@@ -58,8 +58,6 @@ Helpful alerts:
 
 Query: `ActionView::Template::Error`
 
-Query: `[PaperclipNotify]` (then use in your code: `logger.error "[PaperclipNotify] Error connecting to server"`)
-
 Query: `[Forest][Error]`
 
 Query: `at=error code=H10`
