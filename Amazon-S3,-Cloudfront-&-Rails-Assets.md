@@ -99,8 +99,6 @@ Deploy a new Serverless Image Handler using the [AWS CloudFormation Template](ht
 - LogRetentionPeriod: `1` # TODO: how important is the ability to retain these logs?
 - AutoWebP: `false`
 
-After creating the image handler, update the Cloudfront origin and increase the Origin Response Timeout to 60 seconds.
-
 ### ActiveJob
 
 In your Rails app, specify an ActiveJob queue adapter as appropriate, and add the appropriate gem to your Gemfile.
