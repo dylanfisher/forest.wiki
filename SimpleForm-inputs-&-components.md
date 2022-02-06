@@ -205,7 +205,7 @@ A number of other helper functions are built into the Forest admin. Use the foll
 
 If you have a state and country selection tied to an input, you can use the following markup to toggle the state field selection to only display US states when the USA country is selected.
 
-```
+```erb
 <%= f.input :state, wrapper_html: { class: 'state-input--text' } %>
 <%= f.input :state, as: :select, selected: 'CA', disabled: true, collection: State::US.to_a.collect { |k, v| [v, k] }, wrapper_html: { class: 'state-input--select' } %>
 <%= f.input :country, priority: ["USA"] %>
