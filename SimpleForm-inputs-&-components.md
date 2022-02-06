@@ -196,3 +196,17 @@ has_many_ordered :projects, through: :project_block_projects
 
 <%= f.association :projects, sortable: true, remote: true %>
 ```
+
+# Form helper patterns
+
+A number of other helper functions are built into the Forest admin. Use the following class names and code patterns to help with some common form behaviors.
+
+## State/Country Select
+
+If you have a state and country selection tied to an input, you can use the following markup to toggle the state field selection to only display US states when the USA country is selected.
+
+```
+<%= f.input :state, wrapper_html: { class: 'state-input--text' } %>
+<%= f.input :state, as: :select, selected: 'CA', disabled: true, collection: State::US.to_a.collect { |k, v| [v, k] }, wrapper_html: { class: 'state-input--select' } %>
+<%= f.input :country, priority: ["USA"] %>
+```
