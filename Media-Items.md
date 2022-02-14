@@ -31,6 +31,7 @@ First, make sure you update your Rails credentials with the new, production S3 c
 # Swap with your original and new asset hosts.
 original_host = 'https://my-development-host.cloudfront.net'
 new_host = 'https://my-production-host.cloudfront.net'
+
 MediaItem.find_each do |media_item|
   url = media_item.attachment_url
   url = url.sub(new_host, original_host)
