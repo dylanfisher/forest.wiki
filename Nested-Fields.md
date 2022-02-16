@@ -30,6 +30,11 @@ end
 <div class="row small-gutters">
   <div class="col">
     <div class="sortable-field-set">
+      <% if f.object.errors[:slideshow_block_items].present? && f.object.slideshow_block_items.blank? %>
+        <div class="bg-danger text-white mb-3 p-3 rounded">
+          Slideshow block items <%= f.object.errors[:slideshow_block_items].to_sentence %>
+        </div>
+      <% end %>
       <%= f.simple_fields_for :slideshow_block_items do |record| %>
         <%= render 'blocks/slideshow_block/slideshow_block_item_fields', f: record %>
       <% end %>
