@@ -38,7 +38,7 @@ end
       <%= f.simple_fields_for :slideshow_block_items do |record| %>
         <%= render 'blocks/slideshow_block/slideshow_block_item_fields', f: record %>
       <% end %>
-      <%= link_to_add_association 'Add item',
+      <%= link_to_add_association (bootstrap_icon('plus-lg', embedded: true) + ' Add item'),
                                   f,
                                   :slideshow_block_items,
                                   partial: 'blocks/slideshow_block/slideshow_block_item_fields',
@@ -67,7 +67,7 @@ end
         </div>
       </div>
       <br>
-      <%= link_to_remove_association 'Remove item', f, class: 'btn btn-outline-secondary' %>
+      <%= link_to_remove_association (bootstrap_icon('x-lg', embedded: true) + ' Remove item'), f, class: 'btn btn-outline-secondary' %>
     </div>
   </div>
   <div class="sortable-field-set__position">
