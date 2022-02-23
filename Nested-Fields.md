@@ -31,7 +31,7 @@ end
   <div class="col">
     <div class="sortable-field-set">
       <% if f.object.errors[:slideshow_block_items].present? && f.object.slideshow_block_items.blank? %>
-        <div class="bg-danger text-white mb-3 p-3 rounded">
+        <div class="col-12 bg-danger text-white mb-3 p-3 rounded">
           Slideshow block items <%= f.object.errors[:slideshow_block_items].to_sentence %>
         </div>
       <% end %>
