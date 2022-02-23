@@ -3,9 +3,14 @@
 These custom SimpleForm inputs are available in your form builders by setting an `as` option.
 
 ## datepicker_input.rb
-Render a date or datetime input using a jQuery UI datepicker.
+Render a date or datetime input using a [jQuery UI datepicker](https://jqueryui.com/datepicker/).
 
 `<%= f.input :date, as: :datepicker %>`
+
+## timepicker_input.rb
+Render a time input using a [jQuery timepicker](https://github.com/jonthornton/jquery-timepicker).
+
+`<%= f.input :time, as: :timepicker %>`
 
 ## gallery_input.rb
 A sortable gallery of Media Items.
