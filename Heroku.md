@@ -52,7 +52,9 @@ Description: `Remove 200 and 300 requests`
 Regex: ` app\/worker\.\d* .*INFO: (start|done)`
 Description: `Remove worker job start/done notice`
 
-Create an S3 bucket for [log archives](https://help.papertrailapp.com/kb/how-it-works/automatic-s3-archive-export).
+Configure the "Usage Notifications" setting to email to the dev address, rather than client address.
+
+Optionally create an S3 bucket for [log archives](https://help.papertrailapp.com/kb/how-it-works/automatic-s3-archive-export).
 
 Helpful alerts:
 
