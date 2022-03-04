@@ -57,8 +57,11 @@ end
 
 <div class="nested-fields sortable-field">
   <div class="card">
-    <h3 class="card-header h5 sortable-field-set__handle">
-      <%= f.object.try(:title).presence || 'Slideshow item' %>
+    <h3 class="card-header sortable-field-set__handle h5 d-flex align-items-baseline">
+      <div class="nested-fields__header-label">
+        <%= f.object.try(:title).presence || 'Slideshow item' %>
+      </div>
+      <%= link_to_remove_association (bootstrap_icon('x-lg', embedded: true) + ' Remove item'), f, class: 'nested-fields__remove-fields-button btn btn-outline-secondary' %>
     </h3>
     <div class="card-body">
       <div class="row small-gutters">
