@@ -61,7 +61,7 @@ end
       <div class="nested-fields__header-label">
         <%= f.object.try(:title).presence || 'Slideshow item' %>
       </div>
-      <%= link_to_remove_association (bootstrap_icon('x-lg', embedded: true) + ' Remove item'), f, class: 'nested-fields__remove-fields-button btn btn-outline-secondary' %>
+      <%= link_to_remove_association (bootstrap_icon('x-lg', embedded: true) + ' Remove item'), f, class: 'nested-fields__remove-fields-button btn btn-outline-secondary ml-auto' %>
     </h3>
     <div class="card-body">
       <div class="row small-gutters">
