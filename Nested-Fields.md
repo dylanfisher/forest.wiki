@@ -69,8 +69,6 @@ end
           <%= f.association :media_item, as: :image %>
         </div>
       </div>
-      <br>
-      <%= link_to_remove_association (bootstrap_icon('x-lg', embedded: true) + ' Remove item'), f, class: 'btn btn-outline-secondary' %>
     </div>
   </div>
   <div class="sortable-field-set__position">
