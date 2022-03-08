@@ -6,6 +6,7 @@
 class AccordionBlock < BaseBlock
   has_many :accordion_block_items, -> { order(:position) }, dependent: :destroy, inverse_of: :accordion_block
   accepts_nested_attributes_for :accordion_block_items, reject_if: :all_blank, allow_destroy: true
+  validates_associated :accordion_block_items
 
   def self.permitted_params
     [
