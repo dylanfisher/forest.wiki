@@ -62,6 +62,31 @@ When generating additional blocks or models be sure to include attributes to sto
 
 `bin/rails g forest:scaffold Project title:string title_en:string description:text description_en:text`
 
+# Projects with existing models
+
+If you are adding localization to an existing project you'll need to add localized fields for all attributes.
+
+```ruby
+class AddLocalizationToCurrentModelsAndBlocks < ActiveRecord::Migration[6.0]
+  def change
+    I18n.available_locales.reject { |x| x == I18n.default_locale }.each do |locale|
+      add_column :pages, "title_#{locale}", :string
+      add_column :pages, "seo_title_#{locale}", :string
+      add_column :pages, "description_#{locale}", :text
+      add_column :pages, "hero_title_#{locale}", :string
+      add_column :pages, "hero_description_#{locale}", :string
+
+      # Media Items
+      add_column :media_items, "caption_#{locale}", :text
+      add_column :media_items, "alternative_text_#{locale}", :string
+      add_column :media_items, "description_#{locale}", :string
+
+      # Continue for other models
+    end
+  end
+end
+```
+
 # Editing localized fields in your backend views
 
 For fields that support multiple translations, you may group the fields in a `locale-panel` class that will toggle when viewing a particular locale for that record. Use the `localized_input` helper to make it easier to display these fields.
