@@ -70,6 +70,7 @@ If you are adding localization to an existing project you'll need to add localiz
 class AddLocalizationToCurrentModelsAndBlocks < ActiveRecord::Migration[6.0]
   def change
     I18n.available_locales.reject { |x| x == I18n.default_locale }.each do |locale|
+      # Pages
       add_column :pages, "title_#{locale}", :string
       add_column :pages, "seo_title_#{locale}", :string
       add_column :pages, "description_#{locale}", :text
