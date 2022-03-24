@@ -74,8 +74,6 @@ class AddLocalizationToCurrentModelsAndBlocks < ActiveRecord::Migration[6.0]
       add_column :pages, "title_#{locale}", :string
       add_column :pages, "seo_title_#{locale}", :string
       add_column :pages, "description_#{locale}", :text
-      add_column :pages, "hero_title_#{locale}", :string
-      add_column :pages, "hero_description_#{locale}", :string
 
       # Media Items
       add_column :media_items, "caption_#{locale}", :text
