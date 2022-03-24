@@ -88,7 +88,13 @@ end
 
 # Editing localized fields in your backend views
 
-For fields that support multiple translations, you may group the fields in a `locale-panel` class that will toggle when viewing a particular locale for that record. Use the `localized_input` helper to make it easier to display these fields.
+Use the `localized_inputs` helper to render an input in each of the site's available locales.
+
+```erb
+<%= localized_inputs f, :title, hint: 'Additional input options are passed to the form input method.' %>
+```
+
+Another option for rendering localized inputs is to group the fields in a `locale-panel` class that will toggle when viewing a particular locale for that record. Use the `localized_input` helper to make it easier to display these fields.
 
 ```erb
 <% I18n.available_locales.each_with_index do |locale, index| %>
