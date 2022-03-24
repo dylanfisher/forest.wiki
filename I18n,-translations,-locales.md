@@ -1,10 +1,3 @@
-To document:
-
-- Translation.rb
-- Forest models that support additional translation attributes
-
----
-
 # Configuring routes and default locales
 
 It is helpful to include the Cache with Locale gem for automatic cache key localization.
