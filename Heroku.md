@@ -79,7 +79,7 @@ Set any necessary ENV variables on the staging app:
 - `heroku config:set MAILER_ASSET_HOST=https://my-app-staging.herokuapp.com --remote staging`
 - `heroku config:set FOREST_SHRINE_KEEP_FILES=true --remote staging`
 
-If your app uses works, toggle the worker dyno type so that background jobs work properly.
+If your app uses worker dynos, toggle the worker dyno type so that background jobs work properly.
 
 ### Linking local branches to remote apps
 
