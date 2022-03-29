@@ -25,6 +25,8 @@ class AccordionBlockItem < ApplicationRecord
 end
 ```
 
+## Stacked layout
+
 ```erb
 <%# app/views/blocks/accordion_block/_edit.html.erb %>
 
@@ -77,6 +79,8 @@ end
   </div>
 </div>
 ```
+
+## Inline layout
 
 For simpler nested field structures, use the following pattern to add inline nested fields. This example also automatically instantiates the nested field field by calling the `build` method on it.
 
