@@ -103,12 +103,12 @@ For simpler nested field structures, use the following pattern to add inline nes
       <div class="nested-fields__header-label">
         <%= f.object.try(:label).presence || 'Button' %>
       </div>
+      <%= link_to_remove_association (bootstrap_icon('x-lg', embedded: true)), f, class: 'nested-fields__remove-fields-button btn btn-outline-secondary ml-auto', title: 'Remove this item' %>
     </h3>
     <div class="card-body">
       <div class="row small-gutters">
         <div class="col">
           <%= f.input :title %>
-          <%= link_to_remove_association (bootstrap_icon('x-lg', embedded: true) + ' Remove button'), f, class: 'nested-fields__remove-fields-button btn btn-outline-secondary ml-auto' %>
         </div>
       </div>
     </div>
