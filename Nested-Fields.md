@@ -87,10 +87,29 @@ For simpler nested field structures, use the following pattern to add inline nes
 ```erb
 <%# /app/views/blocks/button_block/_edit.html.erb %>
 
-<div class="row small-gutters button-block-cocoon-node">
-  <%= f.simple_fields_for :button_block_items, (f.object.button_block_items.build if f.object.button_block_items.blank?) do |record| %>
-    <%= render 'blocks/button_block/button_block_item_fields', f: record %>
-  <% end %>
+<div class="row small-gutters">
+  <div class="col">
+    <% if f.object.errors[:button_block_items].present? && f.object.button_block_items.blank? %>
+      <div class="col-12 bg-danger text-white mb-3 p-3 rounded">
+        button block items <%= f.object.errors[:button_block_items].to_sentence %>
+      </div>
+    <% end %>
+    <div class="row small-gutters button-block-cocoon-node sortable-field-set">
+      <%= f.simple_fields_for :button_block_items, (f.object.button_block_items.build if f.object.button_block_items.blank?) do |record| %>
+        <%= render 'blocks/button_block/button_block_item_fields', f: record %>
+      <% end %>
+    </div>
+    <%= link_to_add_association (bootstrap_icon('plus-lg', embedded: true) + ' Add button'),
+                                f,
+                                :button_block_items,
+                                partial: 'blocks/button_block/button_block_item_fields',
+                                class: 'btn btn-secondary mb-3',
+                                data: {
+                                  association_insertion_traversal: 'prev',
+                                  association_insertion_node: '.button-block-cocoon-node',
+                                  association_insertion_method: 'append'
+                                } %>
+  </div>
 </div>
 ```
 
