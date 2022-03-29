@@ -77,3 +77,40 @@ end
   </div>
 </div>
 ```
+
+For simpler nested field structures, use the following pattern to add inline nested fields. This example also automatically instantiates the nested field field by calling the `build` method on it.
+
+```erb
+<%# /app/views/blocks/button_block/_edit.html.erb %>
+
+<div class="row small-gutters button-block-cocoon-node">
+  <%= f.simple_fields_for :button_block_items, (f.object.button_block_items.build if f.object.button_block_items.blank?) do |record| %>
+    <%= render 'blocks/button_block/button_block_item_fields', f: record %>
+  <% end %>
+</div>
+```
+
+```erb
+<%# /app/views/blocks/button_block/_button_block_item_fields.html.erb %>
+
+<div class="col-md-4 nested-fields sortable-field">
+  <div class="card">
+    <h3 class="card-header sortable-field-set__handle h5 d-flex align-items-baseline">
+      <div class="nested-fields__header-label">
+        <%= f.object.try(:label).presence || 'Button' %>
+      </div>
+    </h3>
+    <div class="card-body">
+      <div class="row small-gutters">
+        <div class="col">
+          <%= f.input :title %>
+          <%= link_to_remove_association (bootstrap_icon('x-lg', embedded: true) + ' Remove button'), f, class: 'nested-fields__remove-fields-button btn btn-outline-secondary ml-auto' %>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sortable-field-set__position">
+    <%= f.input :position, as: :hidden %>
+  </div>
+</div>
+```
