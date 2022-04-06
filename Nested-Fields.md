@@ -90,7 +90,7 @@ For simpler nested field structures, use the following pattern to add inline nes
 <div class="row small-gutters">
   <div class="col">
     <% if f.object.errors[:button_block_items].present? && f.object.button_block_items.blank? %>
-      <div class="col-12 bg-danger text-white mb-3 p-3 rounded">
+      <div class="bg-danger text-white mb-3 p-3 rounded">
         button block items <%= f.object.errors[:button_block_items].to_sentence %>
       </div>
     <% end %>
