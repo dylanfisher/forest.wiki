@@ -191,26 +191,22 @@ image_handler_host: https://def456.cloudfront.net
 
 When setting up SES you must request production access. Use the following email template to help avoid additional support request correspondence with Amazon.
 
-```txt
-How often we plan to send email: this is based on user transactions – when a user creates an account, when they verify their email address, when they request a reset password email.
-
-How we manage our recipient list: users are stored in our database and removed when a user destroys their account.
-
-How we manage bounces: we monitor bounces within our web application and flag users with high bounce rates for review by admins. Additionally, we use Google reCAPTCHA to avoid user signups by spam account. 
-
-We do not provide a method to unsubscribe from emails because all mail sent from our SES account is transactional and directly related to the user's own interactions with their profile.
-```
+> How often we plan to send email: this is based on user transactions – when a user creates an account, when they verify their email address, when they request a reset password email.
+>
+> How we manage our recipient list: users are stored in our database and removed when a user destroys their account.
+>
+> How we manage bounces: we monitor bounces within our web application and flag users with high bounce rates for review by admins. Additionally, we use Google reCAPTCHA to avoid user signups by spam account. 
+>
+> We do not provide a method to unsubscribe from emails because all mail sent from our SES account is transactional and directly related to the user's own interactions with their profile.
 
 If your request is not thorough enough, you may receive the following email asking for additional clarification:
 
-```txt
-Thank you for submitting your request to increase your sending limits. We are unable to grant your request at this time because we do not have enough information about your use case.
-
-If you can provide additional information about how you plan to use Amazon SES, we may be able to grant your request. In your response, include as much detail as you can about your email-sending processes and procedures.
-
-For example, tell us how often you send email, how you maintain your recipient lists, and how you manage bounces, complaints, and unsubscribe requests. It is also helpful to provide examples of the email you plan to send so we can ensure that you are sending high-quality content.
-
-You can provide this information by replying to the correspondence, in the console link below. Our team provides an initial response to your request within 24 hours. If we’re able to do so, we'll grant your request within this 24-hour period. However, if we need to obtain additional information from you, it might take longer to resolve your request.
-
-Thank you for contacting Amazon Web Services.
-```
+> Thank you for submitting your request to increase your sending limits. We are unable to grant your request at this time because we do not have enough information about your use case.
+>
+> If you can provide additional information about how you plan to use Amazon SES, we may be able to grant your request. In your response, include as much detail as you can about your email-sending processes and procedures.
+>
+> For example, tell us how often you send email, how you maintain your recipient lists, and how you manage bounces, complaints, and unsubscribe requests. It is also helpful to provide examples of the email you plan to send so we can ensure that you are sending high-quality content.
+>
+> You can provide this information by replying to the correspondence, in the console link below. Our team provides an initial response to your request within 24 hours. If we’re able to do so, we'll grant your request within this 24-hour period. However, if we need to obtain additional information from you, it might take longer to resolve your request.
+>
+> Thank you for contacting Amazon Web Services.
