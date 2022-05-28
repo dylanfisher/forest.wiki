@@ -5,6 +5,7 @@
 - Double check ENV variables are appropriate for production environment. Action Mailer hosts, asset host, etc.
 - Redirect staging domain name to production
 - Search for "TODO" and confirm there's nothing left to do
+- Search for `console.log`, and make sure nothing unintentional is left
 
 ```ruby
 # Place at the top of routes.rb to redirect staging domain to production
