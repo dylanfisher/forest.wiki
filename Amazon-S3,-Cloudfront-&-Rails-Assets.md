@@ -126,6 +126,8 @@ Origin ID `Heroku`
 
 Origin Protocol Policy `Match Viewer`
 
+Allowed HTTP methods: `GET, HEAD, OPTIONS`
+
 Cache key and origin requests:
 
 - Cache policy: `CachingOptimized` policy
