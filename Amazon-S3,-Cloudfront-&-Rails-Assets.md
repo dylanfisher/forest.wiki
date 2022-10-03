@@ -130,7 +130,7 @@ Allowed HTTP methods: `GET, HEAD, OPTIONS`
 
 Cache key and origin requests:
 
-- Cache policy: `CachingOptimized` policy
+- Cache policy: Create custom policy and allow headers `origin`, `Access-Control-Request-Method`, and `Access-Control-Request-Headers`.
 - Origin request policy: `CORS-CustomOrigin`
 
 ### Create a custom domain name for the distribution
