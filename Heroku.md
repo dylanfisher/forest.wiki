@@ -52,6 +52,12 @@ Description: `Remove 200 and 300 requests`
 Regex: ` app\/worker\.\d* .*INFO: (start|done)`
 Description: `Remove worker job start/done notice`
 
+String: `sql_error_code = 00000`
+Description: `Ignore Postgres OK error code`
+
+String: `sql_error_code = 28000`
+Description: `Ignore spam Postgres connections`
+
 Configure the "Usage Notifications" setting to email to the dev address, rather than client address.
 
 Optionally create an S3 bucket for [log archives](https://help.papertrailapp.com/kb/how-it-works/automatic-s3-archive-export).
