@@ -130,7 +130,7 @@ Allowed HTTP methods: `GET, HEAD, OPTIONS`
 
 Cache key and origin requests:
 
-- Cache policy: Create custom policy and allow headers `origin`, `Access-Control-Request-Method`, `Access-Control-Request-Headers`, and `Access-Control-Allow-Origin `.
+- Cache policy: Create custom policy and allow headers `origin`, `Access-Control-Request-Method`, `Access-Control-Request-Headers`, and `Access-Control-Allow-Origin`.
 - Origin request policy: Create custom policy with the same header as the cache policy you just created.
 
 ### Create a custom domain name for the distribution
