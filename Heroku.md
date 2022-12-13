@@ -68,6 +68,8 @@ Query: `ActionView::Template::Error`
 
 Query: `[Forest][Error]`
 
+Query: `FATAL -("ActionController::UnknownFormat" OR "ActionController::RoutingError")`
+
 Query: `at=error code=H10`
 
 Query: `Sucker Punch job error`
