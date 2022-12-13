@@ -44,7 +44,7 @@ You may also want to enable database backups that are stored in S3 for long term
 
 ### PaperTrail add-on for logging
 
-Log Filters:
+**Log Filters:**
 
 Regex: `at=info .*status=(2\d{2}|3\d{2})?`
 Description: `Remove 200 and 300 requests`
@@ -62,7 +62,7 @@ Configure the "Usage Notifications" setting to email to the dev address, rather 
 
 Optionally create an S3 bucket for [log archives](https://help.papertrailapp.com/kb/how-it-works/automatic-s3-archive-export).
 
-Helpful alerts:
+**Helpful alerts:**
 
 Query: `ActionView::Template::Error`
 
