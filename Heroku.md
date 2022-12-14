@@ -68,7 +68,9 @@ Query: `ActionView::Template::Error`
 
 Query: `[Forest][Error]`
 
-Query: `FATAL -("ActionController::UnknownFormat" OR "ActionController::RoutingError")`
+Query: `FATAL ArgumentError`
+
+Query: `FATAL NoMethodError`
 
 Query: `at=error code=H10`
 
