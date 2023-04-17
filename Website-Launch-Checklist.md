@@ -2,6 +2,7 @@
 - Confirm HTTPS is enabled
 - Confirm 404 pages exist
 - Confirm analytics are installed
+- Double check markdown class is applied to appropriate places
 - Double check ENV variables are appropriate for production environment. Action Mailer hosts, asset host, etc.
 - Redirect staging domain name to production
 - Search for "TODO" and confirm there's nothing left to do
