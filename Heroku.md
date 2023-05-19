@@ -46,7 +46,7 @@ You may also want to enable database backups that are stored in S3 for long term
 
 **Log Filters:**
 
-Regex: `at=info .*status=(2\d{2}|3\d{2})?`
+Regex: `at=info .*status=(2\d{2}|3\d{2})`
 Description: `Remove 200 and 300 requests`
 
 Regex: ` app\/worker\.\d* .*INFO: (start|done)`
