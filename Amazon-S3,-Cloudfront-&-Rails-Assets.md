@@ -71,6 +71,8 @@ Add an inline policy that gives full S3 permissions to this user for a single bu
 }
 ```
 
+Open the newly created user and create an access key.
+
 ### Shrine Configuration
 
 Forest will configure Shrine to use the following subdirectories of your S3 bucket to store media files:
