@@ -75,10 +75,9 @@ Open the newly created user and create an access key.
 
 ### Shrine Configuration
 
-Forest will configure Shrine to use the following subdirectories of your S3 bucket to store media files:
-
-- `media` used to store uploaded `MediaItem` attachments
-- `cache` used to store temporarily cached direct S3 file uploads
+> Forest will configure Shrine to use the following subdirectories of your S3 bucket to store media files:
+> - `media` used to store uploaded `MediaItem` attachments
+> - `cache` used to store temporarily cached direct S3 file uploads
 
 Configure a Lifecyle rule on your S3 bucket to automatically clear old files in the `cache` directory (see [Clearing Cache](https://shrinerb.com/docs/storage/s3#clearing-cache) for more information). Use the following options in your Lifecyle rule:
 
