@@ -219,3 +219,15 @@ If your request is not thorough enough, you may receive the following email aski
 > You can provide this information by replying to the correspondence, in the console link below. Our team provides an initial response to your request within 24 hours. If we’re able to do so, we'll grant your request within this 24-hour period. However, if we need to obtain additional information from you, it might take longer to resolve your request.
 >
 > Thank you for contacting Amazon Web Services.
+
+# Video Transcoder (CloudFormation and MediaConvert)
+
+## CloudFormation
+
+- Create a new [CloudFormation](https://aws.amazon.com/cloudformation/) stack using the configuration located at [forest_transcoder.yaml](https://github.com/dylanfisher/forest/blob/master/config/aws/forest_transcoder.yaml).
+
+## MediaConvert
+
+- Configure a new [AWS MediaConvert](https://aws.amazon.com/mediaconvert/) job template using the same region as your S3 bucket (default `us-east-1`).
+- Name the job template `forest-transcode-video`.
+- Import the job settings from the [forest-transcode-video-job-settings.json](https://github.com/dylanfisher/forest/blob/master/config/aws/forest-transcode-video-job-settings.json) file.
