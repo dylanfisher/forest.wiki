@@ -12,9 +12,9 @@ You may want to install [Forest Assets](https://github.com/dylanfisher/forest-as
 
 [Configure Heroku and provision add-ons](https://github.com/dylanfisher/forest/wiki/Heroku)
 
-### Amazon S3 and Cloudfront
+### Amazon Web Services (S3, Cloudfront, Lambda, etc.)
 
-[Configure Amazon S3 and Cloudfront](https://github.com/dylanfisher/forest/wiki/Amazon-S3,-Cloudfront-&-Rails-Assets).
+[Configure Amazon Web Services](https://github.com/dylanfisher/forest/wiki/Amazon-S3,-Cloudfront-&-Rails-Assets).
 
 ### Configure DNS
 
