@@ -225,6 +225,7 @@ If your request is not thorough enough, you may receive the following email aski
 ## CloudFormation
 
 - Create a new [CloudFormation](https://aws.amazon.com/cloudformation/) stack using the configuration located at [forest_transcoder.yaml](https://github.com/dylanfisher/forest/blob/master/config/aws/forest_transcoder.yaml).
+- TODO: IAM permissions for S3 user/lambda access
 
 ## MediaConvert
 
