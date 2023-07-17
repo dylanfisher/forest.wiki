@@ -18,13 +18,11 @@ You'll need to update your IAM S3 user with additional permissions to access Med
 
 ```json
 {
-    "Sid": "VisualEditor0",
     "Effect": "Allow",
     "Action": "lambda:InvokeFunction",
     "Resource": "arn:aws:lambda:us-east-1:123456789:function:*"
 },
 {
-    "Sid": "VisualEditor1",
     "Effect": "Allow",
     "Action": [
         "mediaconvert:GetJob",
