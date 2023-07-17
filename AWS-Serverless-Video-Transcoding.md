@@ -20,7 +20,10 @@ You'll need to update your IAM S3 user with additional permissions to access Med
 {
     "Effect": "Allow",
     "Action": "lambda:InvokeFunction",
-    "Resource": "arn:aws:lambda:us-east-1:123456789:function:TranscodeVideo"
+    "Resource": [
+        "arn:aws:lambda:us-east-1:123456789:function:TranscodeVideo",
+        "arn:aws:lambda:us-east-1:123456789:function:ffprobe"
+    ]
 },
 {
     "Effect": "Allow",
