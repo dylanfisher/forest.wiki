@@ -23,7 +23,8 @@
 - Go to [Lambda Functions](https://us-east-1.console.aws.amazon.com/lambda/home?region=us-east-1#/functions).
 - Create a new function named `ffprobe`. 
     - Runtime: latest version of Ruby, `x86_64` architecture.
-    - Create a new role with basic Lambda permissions
+    - Create a new role from AWS policy templates. Role name: `lambda-s3-read-only`. Select the pre-configured `Allow: s3:GetObject` permission policy.
+    - Specify the general configuration timeout to 2 minutes or more. Set the memory to 256mb or more. 
     - Edit the function and replace code with [/config/aws/ffprobe_lambda_function.rb](https://github.com/dylanfisher/forest/blob/master/config/aws/ffprobe_lambda_function.rb). Press deploy to save the changes.
     - Add a layer to the function. Select custom layers and choose the `ffprobe` (version 1) layer we just created.
 
