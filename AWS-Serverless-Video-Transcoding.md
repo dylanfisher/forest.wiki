@@ -52,7 +52,9 @@ You'll need to update your IAM S3 user with additional permissions to access Med
 
 ---
 
-TK
+# Interacting with transcoded videos
 
-- Add documentation on using the transcoder and Forest::Video class
-- Add documentation and additional template to create Lambda, etc.
+Videos that are uploaded to the media library will be automatically transcoded using the resources specified above. Once transcoded, you can interact with the videos using the `video_list` method, which returns a `Forest::VideoList` object. Interact with individual videos contained in the `Forest::VideoList` object with the `videos` method. 
+
+- `MediaItem.videos.last.video_list.videos` -> Return a list of transcoded videos at various sizes for this media item.
+- `MediaItem.videos.last.video_list.high_res` -> Return the high res video for this transcoded video.
