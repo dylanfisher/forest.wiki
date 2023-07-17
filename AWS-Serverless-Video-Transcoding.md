@@ -25,8 +25,7 @@ You'll need to update your IAM S3 user with additional permissions to access Med
 {
     "Effect": "Allow",
     "Action": [
-        "mediaconvert:GetJob",
-        "sns:Publish"
+        "mediaconvert:GetJob"
     ],
     "Resource": "*"
 }
