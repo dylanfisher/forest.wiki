@@ -12,6 +12,21 @@
 - Go to [CloudFormation Stacks](https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks?filteringText=&filteringStatus=active&viewNested=true).
 - Create a stack with new resources using the template file located at [/config/aws/forest_transcoder.yaml](https://github.com/dylanfisher/forest/blob/master/config/aws/forest_transcoder.yaml). Set the stack name to `forestTranscoder`. Specify your app's S3 bucket name as the `bucketName` parameter.
 
+# ffprobe Lambda Function
+
+> This function should be refactored and created in the CloudFormation step.
+
+- Go to [Lambda Layers](https://us-east-1.console.aws.amazon.com/lambda/home?region=us-east-1#/layers).
+- Create a new layer named `ffprobe`. Upload the zip file located at [/config/aws/ffprobe.zip](https://github.com/dylanfisher/forest/blob/master/config/aws/ffprobe.zip)
+    - Compatible architectures: `x86_64`
+    - Compatible runtimes: select the latest versions of Ruby, Python and Node.js.
+- Go to [Lambda Functions](https://us-east-1.console.aws.amazon.com/lambda/home?region=us-east-1#/functions).
+- Create a new function named `ffprobe`. 
+    - Runtime: latest version of Ruby, `x86_64` architecture.
+    - Create a new role with basic Lambda permissions
+    - Edit the function and replace code with [/config/aws/ffprobe_lambda_function.rb](https://github.com/dylanfisher/forest/blob/master/config/aws/ffprobe_lambda_function.rb). Press deploy to save the changes.
+    - Add a layer to the function. Select custom layers and choose the `ffprobe` (version 1) layer we just created.
+
 # IAM User Policy
 
 You'll need to update your IAM S3 user with additional permissions to access MediaConvert and Lambda. Use the following JSON to add these permissions to your S3 user. For the `lambda:InvokeFunction` you'll need the Lambda function resource identifier. You can use the permissions GUI to select the function, or find the resource identifier and paste it into the JSON.
