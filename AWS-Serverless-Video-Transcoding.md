@@ -1,6 +1,7 @@
 # CloudFormation
 
 - Go to [CloudFormation Stacks](https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks?filteringText=&filteringStatus=active&viewNested=true).
+- Make sure you are in the correct region before importing the template
 - Create a stack with new resources using the template file located at [/config/aws/forest_transcoder.yaml](https://github.com/dylanfisher/forest/blob/master/config/aws/forest_transcoder.yaml). Set the stack name to `forestTranscoder`. Specify your app's S3 bucket name as the `bucketName` parameter.
 
 # MediaConvert
