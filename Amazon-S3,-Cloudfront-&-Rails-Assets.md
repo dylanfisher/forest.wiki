@@ -225,11 +225,6 @@ If your request is not thorough enough, you may receive the following email aski
 
 # Video Transcoder (CloudFormation and MediaConvert)
 
-## CloudFormation
-
-- Create a new [CloudFormation](https://aws.amazon.com/cloudformation/) stack using the configuration located at [forest_transcoder.yaml](https://github.com/dylanfisher/forest/blob/master/config/aws/forest_transcoder.yaml).
-- TODO: IAM permissions for S3 user/lambda access
-
 ## AWS Serverless Video Transcoding
 
 [Follow the Wiki to set up video transcoding](https://github.com/dylanfisher/forest/wiki/AWS-Serverless-Video-Transcoding)
