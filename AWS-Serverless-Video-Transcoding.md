@@ -1,3 +1,8 @@
+# CloudFormation
+
+- Go to [CloudFormation Stacks](https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks?filteringText=&filteringStatus=active&viewNested=true).
+- Create a stack with new resources using the template file located at [/config/aws/forest_transcoder.yaml](https://github.com/dylanfisher/forest/blob/master/config/aws/forest_transcoder.yaml). Set the stack name to `forestTranscoder`. Specify your app's S3 bucket name as the `bucketName` parameter.
+
 # MediaConvert
 
 - Go to [MediaConvert job templates list](https://us-east-1.console.aws.amazon.com/mediaconvert/home?region=us-east-1#/templates/list), make sure you are in N. Virginia (us-east-1) region.
@@ -6,11 +11,6 @@
     ```yaml
     aws_media_convert_endpoint: https://abc123.mediaconvert.us-east-1.amazonaws.com
     ```
-
-# CloudFormation
-
-- Go to [CloudFormation Stacks](https://us-east-1.console.aws.amazon.com/cloudformation/home?region=us-east-1#/stacks?filteringText=&filteringStatus=active&viewNested=true).
-- Create a stack with new resources using the template file located at [/config/aws/forest_transcoder.yaml](https://github.com/dylanfisher/forest/blob/master/config/aws/forest_transcoder.yaml). Set the stack name to `forestTranscoder`. Specify your app's S3 bucket name as the `bucketName` parameter.
 
 # ffprobe Lambda Function
 
