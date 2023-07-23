@@ -147,7 +147,10 @@ _Note: this does not seem to work well with some domain registrars. It does work
 
 ### Create an origin for the S3 bucket
 
-- S3 bucket access: Choose `Yes use OAI (bucket can restrict access to only CloudFront)` and press the "Create new OAI" button, and check the update bucket policy to allow access.
+- S3 bucket access: Select origin access control settings (recommended)
+- Press "Create control setting" and use default settings
+- Press "Go to S3 bucket permissions" and add permissions for CloudFront to access the S3 bucket
+- Paste the permissions from the "copy policy" button into the S3 bucket policy JSON
 
 ### Create two behaviors for the S3 bucket
 
