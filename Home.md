@@ -2,7 +2,7 @@
 
 ### Create new Rails app
 
-`rails new my-app -j esbuild --database=postgresql --skip-yarn --skip-active-storage --skip-action-cable --skip-test`
+`rails new my-app -j esbuild --css bootstrap --database=postgresql --skip-yarn --skip-active-storage --skip-action-cable --skip-test`
 
 Follow [installation instructions](https://github.com/dylanfisher/forest#installation).
 
