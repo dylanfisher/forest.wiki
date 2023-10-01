@@ -6,7 +6,7 @@ Configure `puma.rb` and create `Procfile` with the following:
 
 ```
 web: bundle exec puma -C config/puma.rb
-release: bundle exec rake db:migrate
+release: bundle exec rake db:migrate; bundle exec rails forest:cache:clear
 ```
 
 For apps running Sidekiq in a background worker:
