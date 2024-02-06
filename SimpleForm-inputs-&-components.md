@@ -10,6 +10,8 @@ Render a date or datetime input using a [jQuery UI datepicker](https://jqueryui.
 ## timepicker_input.rb
 Render a time input using a [jQuery timepicker](https://github.com/jonthornton/jquery-timepicker).
 
+Note: this field must be formatted as a datetime object in the database.
+
 `<%= f.input :time, as: :timepicker %>`
 
 ## gallery_input.rb
