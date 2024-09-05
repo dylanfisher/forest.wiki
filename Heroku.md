@@ -76,6 +76,8 @@ Query: `at=error code=H10`
 
 Query: `Sucker Punch job error`
 
+Query: `Elasticsearch::Transport::Transport::Errors`
+
 # Working with a Staging environment
 
 ### Create an additional Heroku git remote
