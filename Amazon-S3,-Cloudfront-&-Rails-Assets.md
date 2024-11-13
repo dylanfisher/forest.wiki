@@ -66,6 +66,11 @@ Add an inline policy that gives full S3 permissions to this user for a single bu
                 "arn:aws:s3:::my-bucket-name",
                 "arn:aws:s3:::my-bucket-name/*"
             ]
+        },
+        {
+          "Action": "mediaconvert:DescribeEndpoints",
+          "Effect": "Allow",
+          "Resource": "arn:aws:mediaconvert:*"
         }
     ]
 }
