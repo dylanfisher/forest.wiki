@@ -78,6 +78,8 @@ Add an inline policy that gives full S3 permissions to this user for a single bu
 
 Open the newly created user and create an access key.
 
+You may also want to create an additional admin user for your personal access to the client's AWS resources to avoid two factor authentication issues. 
+
 ### Shrine Configuration
 
 > Forest will configure Shrine to use the following subdirectories of your S3 bucket to store media files:
